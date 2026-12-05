@@ -1,154 +1,462 @@
 <!DOCTYPE html>
-<html lang="es-mx">
+<html lang="es-MX">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: https://fonts.googleapis.com; font-src 'self' file: https://fonts.gstatic.com; img-src 'self' file: data:; media-src 'self' file:; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <title>NUMBER SW · Episodio III</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Lato:700" rel="stylesheet" type="text/css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">  
-    <link rel="stylesheet" href="style.css">
-    <link rel="apple-touch-icon" sizes="57x57" href="./img/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="./img/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="./img/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="./img/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="./img/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="./img/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="./img/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="./img/apple-icon-152x152.png">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+
     <link rel="apple-touch-icon" sizes="180x180" href="./img/apple-icon-180x180.png">
-    <link rel="icon" type="image/png" sizes="192x192"  href="./img/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="./img/android-icon-192x192.png">
     <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="96x96" href="./img/favicon-96x96.png">
     <link rel="icon" type="image/png" sizes="16x16" href="./img/favicon-16x16.png">
-    <link rel="manifest" href="/manifest.json">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
-    <meta name="theme-color" content="#ffffff">
-    <title>Number SW</title>
+    <link rel="manifest" href="./img/manifest.json">
+    <meta name="msapplication-TileColor" content="#070508">
+    <meta name="msapplication-TileImage" content="./img/ms-icon-144x144.png">
+    <meta name="theme-color" content="#070508">
 </head>
 
 <body>
-    <ul>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-    </ul>
-    <div class="container">
-        <div class="container__content">
-            <div class="container__information" id="containerInformation">
-                <div class="container__text">
-                    <button type="button" class="container__modal no__select" id="openModal" title="Presiona para visualizar el retorno del imperio">¡Logrado!</button>
-                    <h1 class="no__select"></h1>
-                    <p class="text__paragraph"></p>
+    <div class="space-bg" aria-hidden="true"></div>
+
+    <div class="game-frame">
+        <!-- ==================== CABECERA ADAPTATIVA (MÓVIL & ESCRITORIO) ==================== -->
+        <header class="game-header">
+            <button type="button" class="profile-chip" id="btnProfile" title="Ver Rango, Alineación y Perfil">
+                <img src="./img/anakin.png" alt="Avatar" class="profile-chip__avatar" id="hudAvatar">
+                <div class="profile-chip__info">
+                    <span class="profile-chip__rank" id="hudRank">Iniciado</span>
+                    <span class="profile-chip__meta">
+                        <strong id="hudScore">0</strong> pts · Racha <strong id="hudStreak">0</strong>
+                    </span>
                 </div>
+            </button>
 
-                <input type="number" id="numberValue" oninput="limitNumber(this)" min="1" max="2" class="container__input" title="Ingresa un número del 1 al 10" required>
-                <span id="inputPlaceholder" class="input__placeholder">¡Ingresa número!</span>
-                
-                <div class="chute container__buttons">
-                    <button type="button" onclick="verifyAttempt();" class="container__botton" id="verify" data-title="Presiona el botón o la tecla Enter/Intro para verificar si tu número es el correcto">Verificar</button>
-                    <button type="button" onclick="restartGame();" class="container__botton" id="restart" data-title="Presiona el botón o la tecla Space/Espacio para un nuevo intento y completar los 7 números secretos" disabled>Nuevo intento</button>
-                    <button type="button" onclick="reloadGame();" class="container__botton" id="reload" data-title="Presiona el botón o la tecla F5 (FN + F5) para recargar la página y jugar de nuevo">Recargar página</button>
-                    <div id="windowModal" class="modal">
-                        <div class="modal__content" id="modalContent">
-                        <span class="close no__select" id="closeModal" title="Presiona la X o la tecla Backspace/Atrás para cerrar">&times;</span>
-                        <div class="wintext no__select">
-                            <p >¡EL IMPERIO RENACIÓ...</p>
-                            <p >...VADER VOLVIÓ!</p>
-                            <p >¡EL IMPERIO REGRESO!</p>
-                        </div>
-                        <img src="./img/empire.webp" alt="Nave imperial" class="container__empire no__select"/>
-                        <div class="space-sw no__select"></div>
-                        <div class="star-wars">
-                            <img src="https://cssanimation.rocks/demo/starwars/images/star.svg" alt="Star" class="star no__select">
-                            <img src="https://cssanimation.rocks/demo/starwars/images/wars.svg" alt="Wars" class="wars no__select">
-                            <h2 class="titleLine no__select" id="titleLine">The Empire Strikes Back</h2>
-                        </div>
+            <nav class="mode-tabs" aria-label="Modo de juego">
+                <button type="button" class="mode-tab is-active" id="modeBinaryBtn" data-mode="binary">
+                    Número Secreto
+                </button>
+                <button type="button" class="mode-tab" id="modeJediBtn" data-mode="jedi">
+                    Código Jedi
+                </button>
+            </nav>
 
-                        <audio controls id="music" loop>
-                            <source src="./aud/01. Main Title (Star Wars).mp3" type="audio/mp3">
-                            Tu navegador no soporta la reproducción de audio.
-                        </audio>
-                        <div class="custom-audio-controls">
-                            <button type="button" id="playButton" title="Main Title (Star Wars)">▶︎</button>
-                        </div>
-                        <div class="progress__container" onclick="seek(event)">
-                            <div class="progress__musicbar" id="progressMusicBar"></div>
-                        </div>
+            <div class="hud-top__actions">
+                <button type="button" class="ach-pill" id="btnStats" aria-label="Logros y estadísticas" title="Logros y Archivo Jedi (Alt + S)">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                        <path d="M4 22h16"></path>
+                        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                    </svg>
+                    <span id="hudAchCount">0/8</span>
+                </button>
 
-                        </div>
-                    </div>
-                 <div class="window__help" id="windowHelp">
-                  <div class="content__help no__select" id="contentHelp">
-                    <h2 class="centered no__select">INSTRUCCIONES DEL JUEGO:</h2>
-                     </p><br><span class="spacing no__select">
-                        <strong><span class="colorAqua">1.</span></strong> Ingresa un número del 1 al 7 en el campo de entrada.</p>
-                        <strong><span class="colorAqua">2.</span></strong> Presiona el botón "<em>Verificar</em>" para comprobar si has adivinado el número secreto. El botón "<em>Nuevo intento</em>" permanece bloqueado.</p>
-                        <strong><span class="colorAqua">3.</span></strong> Si no ingresas ningún número y presionas el botón "<em>Verificar</em>", se bloqueará y se desbloqueará ingresando un número en el campo de entrada.</p>
-                        <strong><span class="colorAqua">4.</span></strong> Si adivinas correctamente el número secreto, el botón "<em>Nuevo intento</em>" se desbloqueará para que puedas intentarlo de nuevo, pero el botón "<em>Verificar</em>" se bloqueará hasta que lo intentes nuevamente.</p>
-                        <strong><span class="colorAqua">5.</span></strong> * Repite los pasos 1-4 hasta que completes los 7 números secretos. *</p>
-                        <strong><span class="colorAqua">6.</span></strong> Cuando completes los 7 números, aparecerá una logro galático. Ciérrala y podrás consultarla presionando en "<em>¡Logrado!</em>".</p>
-                        <strong><span class="colorAqua">7.</span></strong> Para jugar de nuevo desde el principio, presiona el botón "<em>Recargar página</em>".</p>
-                    </span><br>
-                        <p><center><strong><span class="colorBlue no__select">¡DISFRUTA EL JUEGO! :D</span></strong></center></p>
-                     <br></p>
-                    <button type="button" class="close__help no__select" id="closeWindow" title="Presiona la X o la tecla Backspace/Atrás para cerrar">X</button>
-                  </div>
-                 </div>
-                 <div class="window__successes" id="windowSuccesses">
-                    <div class="content__successes no__select" id="contentSuccesses">
-                      <h2 class="centered no__select numbers__found">NÚMEROS ENCONTRADOS:</h2>
-                       </p><br><span class="spacing no__select">
-                          <strong><span class="colorAqua">|</span></strong><center><p id="successes"><strong>Esperando aciertos...</strong></p></center>
-                          <center><strong><span class="colorAqua line__successes">______________________________________</span></strong></center><center><p id="message">¡Realiza tu primer intento!</p></center>
-                          <br></p>
-                          <strong><span class="colorAqua">|</span></strong>
-                          <p> </p>
-                        </span><br>
-                          <p><center><strong><span class="colorBlue no__select continue__playing">¡CONTINUA JUGANDO! :) </span></strong></center></p>
-                       <br></p>
-                      <button type="button" class="close__successes no__select" id="closeSuccesses" title="Presiona la X o la tecla Backspace/Atrás para cerrar">X</button>
-                    </div>
-                   </div>
-                </div>
+                <button type="button" class="hud-icon" id="btnSettings" aria-label="Ajustes de partida" title="Dificultad y opciones">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </button>
 
+                <button type="button" class="hud-icon" id="btnSound" aria-label="Sonido" title="Activar o silenciar efectos">
+                    <svg id="iconSoundOn" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <svg id="iconSoundOff" class="is-hidden" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+
+                <button type="button" class="hud-icon" id="btnHelp" aria-label="Ayuda" title="Guía (Alt + A)">?</button>
             </div>
-                <div class="github" id="gitHub" title="¡Visita mi GitHub!">
-                <a href="https://github.com/MarioSi3ri" target="_blank" rel="noopener" title="¡Enlace directo a mi GitHub!">
-                    <i class="fa-brands fa-github"></i>
-                </a> 
-                </div>
+        </header>
 
-                <div id="imagesTransitionAV" class="container__imagevader no__select">
-                    <img src="./img/dark.png" alt="Dark Vader" class="container__dark no__select" id="darkVader" />
+        <!-- ==================== ESCENARIO PANORÁMICO (CONSOLA + HOLOGRAMA EN ESCRITORIO) ==================== -->
+        <div class="console-grid">
+            <div class="console-column">
+                <!-- BARRA TÁCTICA COMPACTA -->
+                <section class="tactical-strip" aria-label="Estado de ronda">
+                    <div class="shields-compact">
+                        <div class="shields-compact__track" id="shieldsRow"></div>
+                        <span class="shields-compact__label" id="shieldsText">8/8</span>
+                    </div>
+
+                    <div class="tactical-strip__right">
+                        <span class="energy-badge" title="Energía de la Fuerza">⚡ <strong id="hudEnergy">2</strong></span>
+                        <span class="timer-pill is-hidden" id="timerBadge">⏱ <strong id="timerValue">60s</strong></span>
+                        <button type="button" class="diff-pill" id="btnQuickDifficulty" title="Cambiar dificultad">
+                            <span id="quickDiffLabel">1–100</span> ▾
+                        </button>
+                    </div>
+                </section>
+
+                <!-- TABLERO PRINCIPAL -->
+                <main class="arena" id="gamePanel">
+                    <!-- MODO 1: NÚMERO SECRETO (BÚSQUEDA BINARIA) -->
+                    <section id="binaryView" class="arena-mode">
+                        <div class="binary-hero">
+                            <div class="binary-hero__labels">
+                                <span class="range-tag">RANGO <strong id="rangeBoundsLabel">1 – 100</strong></span>
+                                <span class="range-tag"><strong id="rangeCountLabel">100</strong> POSIBLES</span>
+                            </div>
+                            <div class="saber-track" aria-hidden="true">
+                                <div class="saber-track__beam" id="rangeTrackFill"></div>
+                                <div class="saber-track__mid" id="rangeTrackMid"></div>
+                            </div>
+                            <div class="binary-hero__footer">
+                                <span>Óptimo: <strong id="optimalAttemptsLabel">7</strong></span>
+                                <span id="trainerMidHint" class="mid-suggestion">Mitad sugerida: <strong id="suggestedMidValue">50</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="status-line" id="binaryFeedback" role="status">
+                            <span class="status-line__tag" id="binaryThermalTag">LISTO</span>
+                            <span class="status-line__msg" id="binaryFeedbackText">Escribe un número para iniciar.</span>
+                        </div>
+
+                        <form class="binary-form" id="binaryForm" novalidate>
+                            <label class="sr-only" for="binaryInput">Número secreto</label>
+                            <input
+                                type="text"
+                                inputmode="numeric"
+                                pattern="[0-9]*"
+                                autocomplete="off"
+                                maxlength="4"
+                                id="binaryInput"
+                                class="holo-input"
+                                placeholder="?"
+                            >
+                            <button type="submit" class="btn-saber btn-saber--primary" id="btnBinaryVerify">VERIFICAR</button>
+                            <button type="button" class="btn-saber btn-saber--icon" id="btnBinaryNewRound" title="Nueva ronda" aria-label="Nueva ronda">↻</button>
+                        </form>
+
+                        <div class="force-dock">
+                            <button type="button" class="force-chip" id="btnPowerScanner" title="Divide el rango a la mitad (cuesta 1 ⚡)">
+                                ⚡ Escáner
+                            </button>
+                            <button type="button" class="force-chip" id="btnPowerProperty" title="Revela si es par, primo o múltiplo (cuesta 1 ⚡)">
+                                ⚡ Propiedad
+                            </button>
+                            <button type="button" class="force-chip force-chip--gold" id="btnOpenRecharge" title="Resuelve un reto rápido para ganar +1 ⚡">
+                                +⚡ Reto
+                            </button>
+                        </div>
+
+                        <div class="strip-history" id="binaryHistoryList" aria-label="Intentos realizados"></div>
+
+                        <div class="coach-panel is-hidden" id="binaryCoachCard">
+                            <div class="coach-panel__top">
+                                <div>
+                                    <span class="coach-panel__kicker">ENTRENADOR BINARIO</span>
+                                    <p id="coachSummaryText">Comparativa contra el algoritmo óptimo.</p>
+                                </div>
+                                <strong class="coach-panel__score" id="coachEfficiencyBadge">0%</strong>
+                            </div>
+                            <div class="coach-panel__steps" id="coachStepsList"></div>
+                            <div class="round-actions-row">
+                                <button type="button" class="btn-saber btn-saber--primary" id="btnBinaryPlayAgain">
+                                    SIGUIENTE MISIÓN
+                                </button>
+                                <button type="button" class="btn-saber btn-saber--gold is-hidden" id="btnBinaryCinematic">
+                                    ★ Cinemática
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODO 2: CÓDIGO JEDI (MASTERMIND / BULLS & COWS) -->
+                    <section id="jediView" class="arena-mode is-hidden">
+                        <div class="jedi-board-grid">
+                            <div class="jedi-board-left">
+                                <div class="jedi-slots" id="jediSlots" aria-label="Código Jedi actual"></div>
+
+                                <div class="status-line" id="jediFeedback" role="status">
+                                    <span class="status-line__tag" id="jediStatusTag">ENCRIPTADO</span>
+                                    <span class="status-line__msg" id="jediFeedbackText">Toca 3 dígitos únicos (Verde = exacto, Ámbar = otra posición).</span>
+                                </div>
+
+                                <div class="jedi-log" id="jediHistoryList" aria-label="Historial de códigos"></div>
+
+                                <div class="round-actions-row is-hidden" id="jediRoundActions">
+                                    <button type="button" class="btn-saber btn-saber--primary" id="btnJediPlayAgain">
+                                        SIGUIENTE MISIÓN
+                                    </button>
+                                    <button type="button" class="btn-saber btn-saber--gold is-hidden" id="btnJediCinematic">
+                                        ★ Cinemática
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="jedi-board-right">
+                                <div class="notes-strip">
+                                    <div class="notes-strip__grid" id="jediNotesGrid"></div>
+                                    <button type="button" class="notes-strip__clear" id="btnResetNotes" title="Limpiar marcas de deducción" aria-label="Limpiar marcas">✕</button>
+                                </div>
+
+                                <div class="jedi-keypad" id="jediKeypad" role="group" aria-label="Teclado numérico">
+                                    <button type="button" class="pad-key" data-digit="1">1</button>
+                                    <button type="button" class="pad-key" data-digit="2">2</button>
+                                    <button type="button" class="pad-key" data-digit="3">3</button>
+                                    <button type="button" class="pad-key" data-digit="4">4</button>
+                                    <button type="button" class="pad-key" data-digit="5">5</button>
+                                    <button type="button" class="pad-key" data-digit="6">6</button>
+                                    <button type="button" class="pad-key" data-digit="7">7</button>
+                                    <button type="button" class="pad-key" data-digit="8">8</button>
+                                    <button type="button" class="pad-key" data-digit="9">9</button>
+                                    <button type="button" class="pad-key pad-key--back" id="jediBackspace" aria-label="Borrar">⌫</button>
+                                    <button type="button" class="pad-key" data-digit="0">0</button>
+                                    <button type="button" class="pad-key pad-key--ok" id="jediSubmit">OK</button>
+                                </div>
+
+                                <div class="force-dock force-dock--4">
+                                    <button type="button" class="force-chip" id="btnJediScanner" title="Revela 1 posición exacta (cuesta 1 ⚡)">⚡ Escáner</button>
+                                    <button type="button" class="force-chip" id="btnJediDiscard" title="Elimina 2 dígitos falsos (cuesta 1 ⚡)">⚡ Descarte</button>
+                                    <button type="button" class="force-chip force-chip--gold" id="btnJediRecharge" title="Mini-reto para ganar +1 ⚡">+⚡ Reto</button>
+                                    <button type="button" class="force-chip" id="btnJediNewRound" title="Nueva ronda">↻ Nueva</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+
+            <!-- PANEL HOLOGRÁFICO: EN ESCRITORIO ES COLUMNA DERECHA, EN MÓVIL ES MODAL -->
+            <aside class="modal-backdrop profile-holo-panel is-hidden" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+                <div class="modal-sheet profile-sheet">
+                    <div class="modal-sheet__head">
+                        <h2 id="profileModalTitle">Estado en la Fuerza</h2>
+                        <button type="button" class="modal-x" data-close-modal="profileModal" aria-label="Cerrar">&times;</button>
+                    </div>
+                    <div class="modal-sheet__body">
+                        <div class="portrait-box">
+                            <img src="./img/anakin.png" alt="Estado en la Fuerza" class="portrait-box__img" id="portraitImg">
+                            <div class="portrait-box__meta">
+                                <span class="kicker">RANGO ACTUAL</span>
+                                <h3 id="rankTitle">Iniciado</h3>
+                                <p id="portraitCaption">Tu mente está en calma. Usa la lógica para mantener el equilibrio.</p>
+                            </div>
+                        </div>
+
+                        <div class="alignment-meter">
+                            <div class="alignment-meter__labels">
+                                <span class="sith-text">Lado Oscuro</span>
+                                <strong id="alignmentPercent">65%</strong>
+                                <span class="jedi-text">Lado Luminoso</span>
+                            </div>
+                            <div class="alignment-meter__track">
+                                <div class="alignment-meter__fill" id="alignmentBarFill"></div>
+                            </div>
+                        </div>
+
+                        <div class="profile-links">
+                            <a href="https://github.com/MarioSi3ri" target="_blank" rel="noopener noreferrer" class="github-pill">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                                </svg>
+                                <span>MarioSi3ri</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
+            </aside>
         </div>
-            <button type="button" class="container__help font__icon" id="buttonHelp" title="¿Necesitas ayuda para jugar? Presiona las teclas Alt + A">?</button>
-            <button type="button" class="container__successes font__icon" id="buttonSuccesses" title="¿Has adivinado números? Presiona las teclas Alt + S">#</button>
-    </div>
-    
-    <script src="app.js"></script>
 
+        <!-- PIE DE PÁGINA DISCRETO -->
+        <footer class="hud-footer">
+            <span id="nextAchievementHint" class="hud-footer__hint">Próximo logro: Despertar de la Fuerza</span>
+        </footer>
+    </div>
+
+    <!-- TOASTS DE LOGROS -->
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+    <!-- ==================== MODAL: AJUSTES DE PARTIDA ==================== -->
+    <div class="modal-backdrop is-hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+        <div class="modal-sheet">
+            <div class="modal-sheet__head">
+                <h2 id="settingsModalTitle">Configuración de Misión</h2>
+                <button type="button" class="modal-x" data-close-modal="settingsModal" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="modal-sheet__body">
+                <div class="setting-block" id="binarySettingBlock">
+                    <span class="kicker">DIFICULTAD · NÚMERO SECRETO</span>
+                    <div class="seg-group" id="binaryDifficultyGroup">
+                        <button type="button" class="seg-btn" data-diff="padawan">Padawan (1–20)</button>
+                        <button type="button" class="seg-btn is-active" data-diff="caballero">Caballero (1–100)</button>
+                        <button type="button" class="seg-btn" data-diff="maestro">Maestro (1–500)</button>
+                    </div>
+                </div>
+
+                <div class="setting-block is-hidden" id="jediSettingBlock">
+                    <span class="kicker">LONGITUD · CÓDIGO JEDI</span>
+                    <div class="seg-group" id="jediDifficultyGroup">
+                        <button type="button" class="seg-btn is-active" data-jedi-len="3">3 Dígitos (Padawan)</button>
+                        <button type="button" class="seg-btn" data-jedi-len="4">4 Dígitos (Maestro)</button>
+                    </div>
+                </div>
+
+                <div class="setting-row" id="trainerSettingRow">
+                    <div>
+                        <strong>Asistente Binario</strong>
+                        <p>Muestra el punto medio sugerido en el sable de rango.</p>
+                    </div>
+                    <button type="button" class="switch-pill is-active" id="toggleTrainer" aria-pressed="true">ON</button>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>Modo Contrarreloj</strong>
+                        <p>Agrega límite de tiempo y bonificación por velocidad.</p>
+                    </div>
+                    <button type="button" class="switch-pill" id="toggleTimer" aria-pressed="false">OFF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: LOGROS Y ESTADÍSTICAS ==================== -->
+    <div class="modal-backdrop is-hidden" id="statsModal" role="dialog" aria-modal="true" aria-labelledby="statsModalTitle">
+        <div class="modal-sheet modal-sheet--wide">
+            <div class="modal-sheet__head">
+                <h2 id="statsModalTitle">Archivo Jedi y Logros</h2>
+                <button type="button" class="modal-x" data-close-modal="statsModal" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="modal-sheet__body">
+                <div class="stats-grid">
+                    <div class="stat-tile">
+                        <span>Partidas</span>
+                        <strong id="statGames">0</strong>
+                    </div>
+                    <div class="stat-tile">
+                        <span>Victorias</span>
+                        <strong id="statWins">0 (0%)</strong>
+                    </div>
+                    <div class="stat-tile">
+                        <span>Mejor Racha</span>
+                        <strong id="statBestStreak">0</strong>
+                    </div>
+                    <div class="stat-tile">
+                        <span>Eficiencia</span>
+                        <strong id="statAvgEff">—</strong>
+                    </div>
+                </div>
+
+                <span class="kicker block-kicker">INSIGNIAS GALÁCTICAS</span>
+                <div class="achievements-grid" id="achievementsGrid"></div>
+
+                <button type="button" class="btn-saber btn-saber--gold btn-saber--full is-hidden" id="btnStatsCinematic">
+                    ▶ Cinemática Episodio III
+                </button>
+
+                <div class="reset-zone">
+                    <button type="button" class="btn-outline-danger" id="btnAskReset">Reiniciar progreso</button>
+                    <div class="reset-confirm is-hidden" id="resetConfirmBox">
+                        <span>¿Borrar récords y logros?</span>
+                        <button type="button" class="btn-danger-sm" id="btnConfirmReset">Sí, borrar</button>
+                        <button type="button" class="btn-ghost-sm" id="btnCancelReset">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: AYUDA ==================== -->
+    <div class="modal-backdrop is-hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+        <div class="modal-sheet">
+            <div class="modal-sheet__head">
+                <h2 id="helpModalTitle">Manual del Holocron</h2>
+                <button type="button" class="modal-x" data-close-modal="helpModal" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="modal-sheet__body help-copy">
+                <h3>Número Secreto (Búsqueda Binaria)</h3>
+                <p>Encuentra el número oculto antes de quedarte sin escudos. Elegir la <strong>mitad exacta</strong> del rango descarta el 50% de opciones en cada turno (máximo ⌈log₂ N⌉ intentos).</p>
+
+                <h3>Código Jedi (Mastermind)</h3>
+                <p>Combina dígitos únicos (0–9). Tras cada envío verás cristales:</p>
+                <ul>
+                    <li><strong class="text-green">Verde:</strong> dígito correcto en su lugar exacto.</li>
+                    <li><strong class="text-amber">Ámbar:</strong> dígito existe pero en otra posición.</li>
+                    <li><strong class="text-muted">Gris:</strong> no forma parte del código.</li>
+                </ul>
+
+                <h3>Poderes y Retos</h3>
+                <p>Usa Energía (⚡) para activar <strong>Escáner</strong> o <strong>Propiedad/Descarte</strong>, y toca <strong>+⚡ Reto</strong> para recargar con cálculo mental.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: MINI-RETO MENTAL ==================== -->
+    <div class="modal-backdrop is-hidden" id="mathModal" role="dialog" aria-modal="true" aria-labelledby="mathModalTitle">
+        <div class="modal-sheet">
+            <div class="modal-sheet__head">
+                <h2 id="mathModalTitle">Recarga Mental (+1 ⚡)</h2>
+                <button type="button" class="modal-x" data-close-modal="mathModal" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="modal-sheet__body">
+                <p class="math-prompt" id="mathPrompt">¿Cuánto es 14 + 19?</p>
+                <form class="binary-form" id="mathForm" novalidate>
+                    <label class="sr-only" for="mathInput">Respuesta</label>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4" id="mathInput" class="holo-input" placeholder="?">
+                    <button type="submit" class="btn-saber btn-saber--primary">RECARGAR ⚡</button>
+                </form>
+                <p class="math-feedback" id="mathFeedback"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CELEBRACIÓN EPISODIO III (¡LOGRADO!) ==================== -->
+    <div class="modal-backdrop modal-backdrop--empire is-hidden" id="victoryModal" role="dialog" aria-modal="true" aria-labelledby="victoryModalTitle">
+        <div class="empire-card">
+            <button type="button" class="modal-x empire-close" data-close-modal="victoryModal" aria-label="Cerrar">&times;</button>
+            <div class="empire-crawl">
+                <p>LA FUERZA DESPERTÓ...</p>
+                <p>...DOMINASTE EL CÓDIGO GALÁCTICO</p>
+            </div>
+
+            <div class="empire-emblem" aria-hidden="true">
+                <svg viewBox="0 0 320 90" width="240" height="68">
+                    <text x="160" y="34" text-anchor="middle" fill="#ffe81f" font-family="Chakra Petch, sans-serif" font-size="30" font-weight="700" letter-spacing="8">EPISODE III</text>
+                    <text x="160" y="70" text-anchor="middle" fill="#ef4444" font-family="Chakra Petch, sans-serif" font-size="28" font-weight="700" letter-spacing="7">NUMBER SW</text>
+                </svg>
+                <h2 id="victoryModalTitle" class="empire-subtitle">Revenge of the Sith</h2>
+            </div>
+
+            <img src="./img/empire.webp" alt="Nave Imperial" class="empire-ship">
+
+            <div class="empire-audio">
+                <audio id="empireMusic" loop preload="none">
+                    <source src="./aud/01. Main Title (Star Wars).mp3" type="audio/mp3">
+                </audio>
+                <button type="button" class="btn-saber btn-saber--gold" id="btnEmpirePlay">▶ Reproducir Tema</button>
+                <div class="audio-progress" id="audioProgressWrap" role="slider" aria-label="Progreso del audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                    <div class="audio-progress__bar" id="audioProgressBar"></div>
+                </div>
+            </div>
+
+            <button type="button" class="btn-saber btn-saber--primary btn-saber--full" id="btnVictoryNextMission">
+                SIGUIENTE MISIÓN
+            </button>
+        </div>
+    </div>
+
+    <script defer src="./js/security.js"></script>
+    <script defer src="./js/storage.js"></script>
+    <script defer src="./js/logic.js"></script>
+    <script defer src="./js/ui.js"></script>
+    <script defer src="./js/app.js"></script>
 </body>
 
 </html>

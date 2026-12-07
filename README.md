@@ -16,6 +16,13 @@
   <img src="https://img.shields.io/badge/Licencia-MIT-1f883d?style=for-the-badge" alt="Licencia MIT" />
 </p>
 
+<p align="center">
+  <img width="830" height="521" alt="Captura del Juego para adivinar números" src="https://github.com/user-attachments/assets/287b1261-7a14-4900-8474-7694ff2b0e69" />
+</p>
+<p align="center">
+  <em>Imagen ilustrativa del juego "Número Secreto".</em>
+</p>
+
 ---
 
 ## 📖 Descripción
